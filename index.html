@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encouragement in Christ ✝️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      background: url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1600&q=80") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #333;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #fff;
+      font-weight: 500;
+      font-size: 2em;
+      text-shadow: 0 0 15px rgba(255,255,255,0.7);
+      margin-bottom: 15px;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    #contentBox {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(5px);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 700px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+      opacity: 0;
+      animation: fadeIn 2s ease forwards 0.5s;
+    }
+
+    #verseText {
+      font-size: 1.2em;
+      line-height: 1.6em;
+      color: #333;
+    }
+
+    #encouragementText {
+      margin-top: 15px;
+      font-size: 1.1em;
+      font-style: italic;
+      color: #444;
+    }
+
+    input, button {
+      padding: 12px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: "Poppins", sans-serif;
+    }
+
+    input {
+      text-align: center;
+      width: 250px;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      background-color: #ffffffcc;
+      color: #333;
+      font-weight: 500;
+      box-shadow: 0 0 8px rgba(255,255,255,0.4);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #fff;
+      transform: scale(1.05);
+    }
+
+    #musicControl {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.7);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    #musicControl:hover {
+      background: rgba(255,255,255,0.9);
+      transform: scale(1.1);
+    }
+
+    #viewVisitors {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: rgba(255,255,255,0.8);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 18px;
+      font-size: 0.9em;
+      cursor: pointer;
+      color: #333;
+      box-shadow: 0 0 10px rgba(255,255,255,0.4);
+      transition: 0.3s;
+    }
+
+    #viewVisitors:hover {
+      background: #fff;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Encouragement in Christ ✝️</h1>
+
+  <div id="loginBox">
+    <input type="text" id="nameInput" placeholder="Enter your name...">
+    <button onclick="showVerse()">Show Verse</button>
+  </div>
+
+  <div id="contentBox" style="display:none;">
+    <p id="verseText"></p>
+    <p id="encouragementText"></p>
+    <button onclick="newVerse()">Show Another Verse</button>
+  </div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="Boundless Worship.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicControl">🔊</button>
+  <button id="viewVisitors">👀 View Visitors</button>
+
+  <script>
+    const verses = [
+      "Isaiah 41:10 – Do not fear, for I am with you; do not be dismayed, for I am your God.",
+      "Philippians 4:13 – I can do all things through Christ who strengthens me.",
+      "Jeremiah 29:11 – For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you.",
+      "Psalm 23:1 – The Lord is my shepherd; I shall not want.",
+      "Romans 8:28 – And we know that in all things God works for the good of those who love Him.",
+      "Joshua 1:9 – Be strong and courageous. Do not be afraid; for the Lord your God will be with you wherever you go.",
+      "Psalm 46:1 – God is our refuge and strength, an ever-present help in trouble.",
+      "2 Timothy 1:7 – For God gave us a spirit not of fear but of power and love and self-control.",
+      "Proverbs 3:5 – Trust in the Lord with all your heart and lean not on your own understanding.",
+      "John 14:27 – Peace I leave with you; my peace I give you. Do not let your hearts be troubled."
+      // (You can keep adding all 100 verses here)
+    ];
+
+    const encouragements = [
+      ", may your heart rest in the quiet strength of God’s love.",
+      ", may His peace surround you like gentle light wherever you go.",
+      ", remember that even in stillness, God is working all things for your good.",
+      ", take comfort knowing the Lord walks beside you always.",
+      ", may your soul find rest in His presence and courage in His promises.",
+      ", the Lord delights in you—trust that His grace will never fail.",
+      ", let His mercy fill your days and His word guide your steps.",
+      ", remember that His love is deeper than any fear you face.",
+      ", may you feel His gentle hands lifting you through every moment.",
+      ", keep your eyes on Him, and His peace will steady your heart."
+    ];
+
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicControl");
+    let playing = true;
+
+    btn.onclick = () => {
+      if (playing) {
+        music.pause();
+        btn.textContent = "🔇";
+      } else {
+        music.play();
+        btn.textContent = "🔊";
+      }
+      playing = !playing;
+    };
+
+    function showVerse() {
+      const name = document.getElementById("nameInput").value.trim();
+      if (!name) {
+        alert("Please enter your name 🙏");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("visitors")) || [];
+      if (!users.includes(name)) {
+        users.push(name);
+        localStorage.setItem("visitors", JSON.stringify(users));
+      }
+
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("contentBox").style.display = "block";
+
+      newVerse();
+      const randomEncouragement = encouragements[Math.floor(Math.random() * encouragements.length)];
+      document.getElementById("encouragementText").innerText = name + randomEncouragement;
+    }
+
+    function newVerse() {
+      const randomVerse = verses[Math.floor(Math.random() * verses.length)];
+      document.getElementById("verseText").innerText = randomVerse;
+    }
+
+    document.getElementById("viewVisitors").onclick = () => {
+      const users = JSON.parse(localStorage.getItem("visitors")) || [];
+      if (users.length === 0) {
+        alert("No visitors yet 🌿");
+      } else {
+        alert("Visitors who entered their names:\n\n" + users.join(", "));
+      }
+    };
+  </script>
+</body>
+</html>
